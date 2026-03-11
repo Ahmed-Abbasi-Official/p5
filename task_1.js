@@ -1,10 +1,9 @@
-// Assignment 2: Interactive Shape Morphing (LERP)
-let shapeA = [];      // Pehli shape ke points
-let shapeB = [];      // Doosri shape ke points
-let drawingA = true;  // Mode track karne ke liye
+let shapeA = [];      
+let shapeB = [];      
+let drawingA = true;  
 let animating = false; 
-let t = 0;            // Interpolation factor
-let speed = 0.01;     // Animation speed
+let t = 0;            
+let speed = 0.01;     
 
 function setup() {
   createCanvas(windowWidth, windowHeight - 100);
@@ -12,9 +11,8 @@ function setup() {
 }
 
 function draw() {
-  background(245); // Double Buffering: Clear screen every frame
+  background(245); 
 
-  // --- UI Instructions ---
   fill(0);
   noStroke();
   textSize(16);
@@ -37,30 +35,24 @@ function draw() {
   }
   textStyle(NORMAL);
 
-  // --- Drawing Logic ---
   noFill();
   strokeWeight(2);
 
-  // 1. Draw Shape A (Blue)
   stroke(0, 0, 255, 80);
   drawShape(shapeA);
 
-  // 2. Draw Shape B (Red)
   stroke(255, 0, 0, 80);
   drawShape(shapeB);
 
-  // 3. LERP / Tweening Animation (Green)
   if (animating && shapeA.length === shapeB.length) {
     stroke(0, 150, 0);
     strokeWeight(4);
     beginShape();
     for (let i = 0; i < shapeA.length; i++) {
-      // Linear Interpolation Formula: (1-t)A + tB
       let interX = lerp(shapeA[i].x, shapeB[i].x, t);
       let interY = lerp(shapeA[i].y, shapeB[i].y, t);
       vertex(interX, interY);
       
-      // Optional: Draw path lines
       push();
       stroke(200, 100);
       strokeWeight(1);
@@ -69,13 +61,11 @@ function draw() {
     }
     endShape();
 
-    // Task (c): Increment t then reverse for repeated mutation
     t += speed;
     if (t > 1 || t < 0) speed *= -1; 
   }
 }
 
-// Left click handle karne ke liye
 function mousePressed() {
   if (mouseButton === LEFT && !animating) {
     if (drawingA) {
@@ -86,9 +76,7 @@ function mousePressed() {
   }
 }
 
-// Keyboard interactions handle karne ke liye
 function keyPressed() {
-  // SPACEBAR: Mode Switch (A to B)
   if (key === ' ') {
     if (drawingA && shapeA.length > 2) {
       drawingA = false;
@@ -98,7 +86,6 @@ function keyPressed() {
     }
   }
 
-  // 'S': Start/Stop Animation
   if (key === 's' || key === 'S') {
     if (shapeA.length > 0 && shapeA.length === shapeB.length) {
       animating = !animating;
@@ -107,7 +94,6 @@ function keyPressed() {
     }
   }
 
-  // 'R': Reset everything
   if (key === 'r' || key === 'R') {
     shapeA = [];
     shapeB = [];
